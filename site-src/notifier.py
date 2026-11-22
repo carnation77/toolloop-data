@@ -48,7 +48,7 @@ def order_mail(order, product=None):
 2. 联系或者在本网站下单，我们会按订单信息安排履约
 3. 出运单号后回填（现在还没有回填界面，先记在表里）
 
-注意：客户可能不付款。未付款就不要采购。
+注意：客户可能不付款，未付款前不要安排发货。
 """
     return send(f"[ToolLoop] 新订单 {order.get('order_id')}  ${order.get('total')}", body)
 

@@ -517,7 +517,7 @@ class H(BaseHTTPRequestHandler):
             self._log("GET", self.path, 200, oid)
             return self._send(200, body, "text/html; charset=utf-8")
 
-        m3 = re.fullmatch(r"/admin/sourcing/(ORD-[A-Za-z0-9\-]+)/?", path)
+        m3 = re.fullmatch(r"/admin/order-detail/(ORD-[A-Za-z0-9\-]+)/?", path)
         if m3:
             _q = urllib.parse.parse_qs(parsed.query)
             tok = _q.get("token", [""])[0]
@@ -550,13 +550,13 @@ class H(BaseHTTPRequestHandler):
                 f'<tr><td>{o["order_id"]}</td><td>{o["product_id"]}</td><td>{o["qty"]}</td>'
                 f'<td>${o["total"]}</td><td>{o.get("buyer",{}).get("country","")}</td>'
                 f'<td>{o.get("status","")}</td><td>{o.get("created","")}</td>'
-                f'<td><a href="{PATH_PREFIX}/admin/sourcing/{o["order_id"]}?token={want}">采购</a></td></tr>'
+                f'<td><a href="{PATH_PREFIX}/admin/order-detail/{o["order_id"]}?token={want}">Detail</a></td></tr>'
                 for o in sorted(shown.values(), key=lambda x: x.get("created",""), reverse=True))
             body = (f'<html><head><meta charset="utf-8"><title>Orders</title></head>'
                     f'<body style="font:14px -apple-system;padding:24px">'
                     f'<h2>真实订单（{real_n}）· 测试单（{test_n}，{"" if show_all else "已隐藏"}）</h2><table border="1" cellpadding="6" '
                     f'style="border-collapse:collapse"><tr><th>订单号</th><th>商品</th><th>数量</th>'
-                    f'<th>金额</th><th>国家</th><th>状态</th><th>时间</th><th>采购</th></tr>{rows}</table>'
+                    f'<th>金额</th><th>国家</th><th>状态</th><th>时间</th><th>详情</th></tr>{rows}</table>'
                     f'<p style="color:#666">通知邮件：{"已配置" if notifier.configured() else "未配置"}</p>'
                     f'</body></html>')
             return self._send(200, body, "text/html; charset=utf-8")
