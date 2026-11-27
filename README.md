@@ -1,5 +1,7 @@
 # ToolLoop — MCP server for workshop tooling
 
+[![ToolLoop MCP connector](https://glama.ai/mcp/connectors/io.github.carnation77/toolloop/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.carnation77/toolloop)
+
 A remote Model Context Protocol server that lets an AI agent **search, quote and order real workshop tooling** for US buyers, at **landed USD prices** — US duty, international shipping and customs clearance already included.
 
 - **Endpoint:** `https://tools.agentkit.ltd/mcp` (Streamable HTTP, POST)
